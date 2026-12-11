@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV3 × IKEA LILLABO 火車 v1 組裝說明</title>
+<style>
+body{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;max-width:920px;margin:0 auto;padding:24px;line-height:1.65;color:#1d2733;background:#f7f8fa}
+h1{line-height:1.25} h2{margin-top:2em;border-bottom:2px solid #d8dee7;padding-bottom:.3em}
+.card{background:white;border:1px solid #d8dee7;border-radius:14px;padding:18px;margin:16px 0}
+.warn{background:#fff4e5;border-color:#e8b25c} .ok{background:#eaf7ee;border-color:#8fc79c}
+table{border-collapse:collapse;width:100%;background:white} td,th{border:1px solid #d8dee7;padding:7px 9px;text-align:left}
+code{background:#eef1f5;padding:1px 5px;border-radius:5px} li{margin:.35em 0} svg{width:100%;height:auto;background:white;border:1px solid #d8dee7;border-radius:12px}
+.small{color:#5a6878;font-size:.92em} @media print{body{background:white} .card{break-inside:avoid}}
+</style></head><body>
+<h1>EV3 × IKEA LILLABO 火車 v1</h1>
+<p>用 LEGO EV3 <b>#45544</b> 與 <b>#45560</b> 的零件，打造一台能在 IKEA <b>LILLABO</b> 木軌上低速行駛的原型火車。附帶的 <code>ev3-lillabo-train-v1.ldr</code> 可匯入 Mecabricks Workshop 查看與旋轉模型。</p>
+
+<div class="card warn"><b>先說清楚：這是 v1 原型設計，不是我已實體測試完成的成品。</b>
+請先只組一個轉向架，在 LILLABO 彎道上用手推測試；確認輪子與導向銷不卡住，再組完整車身。EV3 主機很寬、很重，這台車只適合平坦的單圈橢圓／圓形軌道，<b>不要</b>先上橋、隧道、Y 型分岔或平行雙軌。</div>
+
+<h2>設計原理</h2>
+<ul>
+<li>LILLABO 軌道寬約 40 mm，兩條溝槽中心距約 <b>25.7 mm</b>，溝槽約 6 mm 寬、3 mm 深；45° 彎道中心半徑約 <b>205 mm</b>。</li>
+<li>#45544 內有 4 個 Wedge Belt Wheel <code>4185</code> 與 4 條胎 <code>2815</code>；胎寬約 4 mm，正好能落入 6 mm 溝槽，所以用它當火車輪，不用寬大的越野胎。</li>
+<li>兩組輪子各做成一組<b>單軸轉向架</b>，中心距 128 mm。轉向架可繞中央銷左右轉，適應 205 mm 彎道。</li>
+<li>每組轉向架在車軸前後 16 mm 處各有一對垂直導向銷，銷中心距同樣調成 25.7 mm，銷尖只伸入溝槽上半部，負責引導轉向架轉向。</li>
+<li>中型馬達放在車頭上方，EV3 主機放在後方；齒輪比約 8→24、8→16、12→20，總減速約 10:1。輪徑約 32 mm，馬達全速時車速約 40 mm/s，適合木軌。</li>
+</ul>
+
+<h2>尺寸圖</h2>
+<svg viewBox="0 0 900 300" role="img" aria-label="俯視圖">
+<rect x="70" y="70" width="760" height="150" rx="18" fill="#eef3f8" stroke="#7a8ca3"/>
+<rect x="90" y="92" width="150" height="106" rx="12" fill="#dbeafe" stroke="#2563eb"/><text x="165" y="140" text-anchor="middle">中型馬達</text><text x="165" y="164" text-anchor="middle">車頭</text>
+<rect x="330" y="82" width="430" height="126" rx="12" fill="#fef3c7" stroke="#d97706"/><text x="545" y="140" text-anchor="middle">EV3 主機</text><text x="545" y="164" text-anchor="middle">寬約 72 mm</text>
+<circle cx="190" cy="145" r="10" fill="#111827"/><circle cx="650" cy="145" r="10" fill="#111827"/>
+<text x="190" y="250" text-anchor="middle">前轉向架</text><text x="650" y="250" text-anchor="middle">後轉向架</text>
+<line x1="190" y1="262" x2="650" y2="262" stroke="#111827"/><text x="420" y="286" text-anchor="middle">轉向架中心距 128 mm</text>
+<text x="450" y="42" text-anchor="middle" font-weight="bold">俯視圖（前進方向 ←）</text></svg>
+
+<svg viewBox="0 0 900 330" role="img" aria-label="側視圖">
+<rect x="60" y="258" width="780" height="34" fill="#d6a35c"/><rect x="60" y="258" width="780" height="8" fill="#b97f35"/>
+<text x="450" y="316" text-anchor="middle">LILLABO 軌道頂面</text>
+<circle cx="210" cy="242" r="42" fill="none" stroke="#111827" stroke-width="10"/><circle cx="690" cy="242" r="42" fill="none" stroke="#111827" stroke-width="10"/>
+<rect x="110" y="190" width="680" height="24" fill="#94a3b8"/><text x="450" y="207" text-anchor="middle" fill="white">車身主樑</text>
+<rect x="120" y="92" width="190" height="98" rx="14" fill="#dbeafe" stroke="#2563eb"/><text x="215" y="138" text-anchor="middle">中型馬達</text><text x="215" y="162" text-anchor="middle">99455</text>
+<rect x="380" y="58" width="390" height="132" rx="14" fill="#fef3c7" stroke="#d97706"/><text x="575" y="118" text-anchor="middle">EV3 主機 95646</text><text x="575" y="144" text-anchor="middle">螢幕朝上</text>
+<text x="450" y="34" text-anchor="middle" font-weight="bold">側視圖（高度約 86 mm，不含軌道）</text></svg>
+
+<svg viewBox="0 0 700 330" role="img" aria-label="轉向架前視圖">
+<rect x="150" y="238" width="400" height="54" fill="#d6a35c"/><rect x="238" y="238" width="60" height="30" fill="#8a5a22"/><rect x="402" y="238" width="60" height="30" fill="#8a5a22"/>
+<rect x="258" y="150" width="40" height="112" rx="18" fill="#111827"/><rect x="402" y="150" width="40" height="112" rx="18" fill="#111827"/>
+<line x1="278" y1="120" x2="278" y2="292" stroke="#dc2626" stroke-dasharray="6 5"/><line x1="422" y1="120" x2="422" y2="292" stroke="#dc2626" stroke-dasharray="6 5"/>
+<line x1="278" y1="104" x2="422" y2="104" stroke="#dc2626"/><text x="350" y="90" text-anchor="middle" fill="#dc2626">輪中心距 25.7 mm</text>
+<text x="350" y="42" text-anchor="middle" font-weight="bold">轉向架前視圖：窄胎落入溝槽</text>
+<text x="350" y="322" text-anchor="middle">軌道寬 40 mm；溝槽約 6 × 3 mm</text></svg>
+
+<h2>匯入 Mecabricks</h2>
+<ol>
+<li>開啟 <b>Mecabricks Workshop</b> 並登入你的帳號（儲存模型需要帳號）。</li>
+<li>選 <b>File → Import → LDraw</b>，選 <code>ev3-lillabo-train-v1.ldr</code>。</li>
+<li>模型依序分成 5 個步驟：前轉向架、後轉向架、車身、馬達與主機、齒輪傳動。</li>
+<li>如果 EV3 主機或中型馬達沒有匯入，在零件庫搜尋 <code>95646</code>、<code>99455</code> 手動補上，位置照本說明尺寸圖。</li>
+<li>匯入後先旋轉檢查輪距與轉向架；Mecabricks 的零件原點可能與實體組裝位置略有差異，實作時以本說明的毫米尺寸為準。</li>
+</ol>
+
+<h2>組裝步驟</h2>
+<h3>1–2. 組兩組轉向架（先組一組測試）</h3>
+<ol>
+<li>每組用一根 Axle 6 <code>3706</code> 當車軸，裝兩個 <code>4185</code> 輪轂與 <code>2815</code> 胎。用尺量測：<b>兩輪中心距 25.7 mm</b>，不要只靠 LEGO 格距猜。</li>
+<li>車軸兩側各放一根 Beam 1×5 <code>32316</code> 當側樑，側樑中心距約 40 mm；車軸穿過側樑中央孔，外側用 Bush <code>3713</code> 固定，但保留車軸可自由轉動。</li>
+<li>在車軸前後 16 mm 處各穿一根橫軸 Axle 7 <code>44294</code>，連接兩側樑。每根橫軸上裝兩個 Axle and Pin Connector Perpendicular <code>6536</code>，位置同樣調成中心距 25.7 mm，用半 Bush <code>32123b</code> 夾住定位。</li>
+<li>每個導向銷座向下裝一根無摩擦銷 <code>3673</code>。銷尖高度調到軌道頂面下方約 2 mm，也就是離溝槽底部約 1 mm；太低會刮接縫，太高會失去導引。</li>
+<li>轉向架中央上方裝 Beam 1×5 與 Pin Connector Hub <code>48989</code>，中央用無摩擦長銷 <code>32556</code> 連到車身。轉向架必須能左右輕鬆轉動，不能被車身壓死。</li>
+<li><b>測試：</b>把單組轉向架放上彎道，用手慢慢推完整圈。卡住時先檢查輪距、導向銷距與銷尖高度，不要硬推。</li>
+</ol>
+
+<h3>3. 車身主樑</h3>
+<ol>
+<li>兩側各用 Beam 1×15 <code>32278</code> 當主樑，中心距約 48 mm；前後再各疊一根 Beam 1×11 <code>32525</code> 延伸，總長約 208 mm。</li>
+<li>在兩個轉向架中心上方各放一根 Beam 1×7 <code>32524</code> 橫樑，中央以無摩擦長銷連接轉向架。車身重量由橫樑與中央座承擔，轉向架仍要能轉。</li>
+<li>其餘下橫樑用 Beam 1×7 連接兩側主樑，避免車身扭曲；不要讓橫樑碰到傳動軸與齒輪。</li>
+</ol>
+
+<h3>4. 馬達與 EV3 主機</h3>
+<ol>
+<li>中型馬達 <code>99455</code> 縱向放在車頭，輸出軸朝後。兩側可用 Panel Curved <code>11954</code> 包覆，但不要壓住馬達線。</li>
+<li>EV3 主機 <code>95646</code> 縱向放在後方，螢幕朝上，電池在下。主機寬約 72 mm，會比軌道寬很多，這是正常現象，但也代表它不能過隧道或平行軌。</li>
+<li>馬達線接主機 A 埠，線要留鬆弛彎曲，不要垂到軌道或纏住傳動軸。</li>
+</ol>
+
+<h3>5. 齒輪與傳動軸</h3>
+<ol>
+<li>馬達輸出軸裝 Gear 8 <code>10928</code>；下方中間軸裝 Gear 24 <code>3648b</code>，兩軸中心距 16 mm。</li>
+<li>中間軸另一端裝 Gear 8，下方傳動軸裝 Gear 16 <code>4019</code>，兩軸中心距 12 mm。</li>
+<li>傳動軸向前延伸，經 Universal Joint <code>61903</code> 連到前轉向架上的短軸；萬向接頭要靠近轉向架轉動中心上方，讓轉向架轉彎時不拉扯傳動軸。</li>
+<li>短軸末端裝 Gear 12 Double Bevel <code>32270</code>，前車軸上裝 Gear 20 Double Bevel <code>32269</code>。20 齒齒輪偏在車軸中央一側約 6 mm，調整到兩齒輪咬合順暢、不頂死。</li>
+<li>用手轉馬達軸檢查：前輪應平順轉動，轉向架左右轉約 15° 時傳動不應卡死。</li>
+</ol>
+
+<h2>EV3 程式建議</h2>
+<div class="card ok">
+<p>先用最慢速度測試。概念如下：</p>
+<ol>
+<li>中型馬達接 A 埠。</li>
+<li>功率由 20% 在 2 秒內慢慢升到 60–80%，不要瞬間全速起步。</li>
+<li>行駛 20 秒後慢慢降速停止；或用觸碰感測器當停止開關。</li>
+<li>如果起步打滑或導向銷刮軌，先降功率，不要加重量壓車。</li>
+</ol>
+<p class="small">MicroPython 概念：<code>motor.run_time(60, 20000)</code> 前先做 ramp-up；實際 API 依你的 EV3 韌體／程式環境調整。</p>
+</div>
+
+<h2>零件表（模型內數量）</h2>
+<p class="small">數量已依 #45544＋#45560 的常見零件清單設計；若你的盒內零件有缺失或版本不同，請先核對。顏色可自由替換。</p>
+<table><tr><th>零件編號</th><th>數量</th><th>用途</th></tr><tr><td>10928</td><td>1</td><td>Gear 8 Tooth 中間小齒輪</td></tr>
+<tr><td>10928</td><td>1</td><td>Gear 8 Tooth 馬達齒輪</td></tr>
+<tr><td>11954</td><td>2</td><td>Panel Curved 11x3 馬達側板</td></tr>
+<tr><td>2780</td><td>10</td><td>Pin with Friction 下橫樑連接</td></tr>
+<tr><td>2780</td><td>4</td><td>Pin with Friction 主樑連接</td></tr>
+<tr><td>2780</td><td>4</td><td>Pin with Friction 側板</td></tr>
+<tr><td>2780</td><td>4</td><td>Pin with Friction 車架連接</td></tr>
+<tr><td>2780</td><td>2</td><td>Pin with Friction 齒輪箱連接</td></tr>
+<tr><td>2815</td><td>4</td><td>Wedge Belt Wheel Tyre</td></tr>
+<tr><td>32123b</td><td>8</td><td>Bush 1/2 導向銷座定位</td></tr>
+<tr><td>32269</td><td>1</td><td>Gear 20 Tooth Double Bevel 車軸齒輪</td></tr>
+<tr><td>32270</td><td>1</td><td>Gear 12 Tooth Double Bevel</td></tr>
+<tr><td>32278</td><td>2</td><td>Beam 1x15 車身主樑</td></tr>
+<tr><td>32316</td><td>2</td><td>Beam 1x5 轉向架中央樑</td></tr>
+<tr><td>32316</td><td>4</td><td>Beam 1x5 轉向架側樑</td></tr>
+<tr><td>32524</td><td>5</td><td>Beam 1x7 車身下橫樑</td></tr>
+<tr><td>32524</td><td>2</td><td>Beam 1x7 轉向架承載橫樑</td></tr>
+<tr><td>32524</td><td>2</td><td>Beam 1x7 齒輪箱側架</td></tr>
+<tr><td>32525</td><td>2</td><td>Beam 1x11 車身前延伸樑</td></tr>
+<tr><td>32525</td><td>2</td><td>Beam 1x11 車身後延伸樑</td></tr>
+<tr><td>32556</td><td>2</td><td>Pin Long without Friction 中央轉向銷</td></tr>
+<tr><td>3648b</td><td>1</td><td>Gear 24 Tooth 中間齒輪</td></tr>
+<tr><td>3673</td><td>8</td><td>Pin without Friction 導向銷</td></tr>
+<tr><td>3705</td><td>1</td><td>Axle 4 中間軸</td></tr>
+<tr><td>3705</td><td>1</td><td>Axle 4 轉向架傳動軸</td></tr>
+<tr><td>3706</td><td>2</td><td>轉向架車軸 Axle 6</td></tr>
+<tr><td>3707</td><td>1</td><td>Axle 8 傳動軸</td></tr>
+<tr><td>3713</td><td>4</td><td>Bush 車軸外側固定</td></tr>
+<tr><td>4019</td><td>1</td><td>Gear 16 Tooth 傳動軸齒輪</td></tr>
+<tr><td>41669</td><td>2</td><td>Tooth 1x3 車頭裝飾</td></tr>
+<tr><td>4185</td><td>4</td><td>Wedge Belt Wheel</td></tr>
+<tr><td>44294</td><td>4</td><td>轉向架橫軸 Axle 7</td></tr>
+<tr><td>4519</td><td>1</td><td>Axle 3 馬達輸出軸</td></tr>
+<tr><td>4589</td><td>2</td><td>Cone 1x1 車頭燈</td></tr>
+<tr><td>48989</td><td>2</td><td>Pin Connector Hub 中央轉向座</td></tr>
+<tr><td>60483</td><td>4</td><td>Beam 1x2 車身橫向連接</td></tr>
+<tr><td>61903</td><td>1</td><td>Universal Joint 萬向接頭</td></tr>
+<tr><td>6536</td><td>8</td><td>Axle and Pin Connector Perpendicular 導向銷座</td></tr>
+<tr><td>6628</td><td>1</td><td>Pin with Towball 後連結器</td></tr>
+<tr><td>95646</td><td>1</td><td>EV3 Intelligent Brick</td></tr>
+<tr><td>99455</td><td>1</td><td>EV3 Medium Motor</td></tr></table>
+
+<h2>調校與故障排除</h2>
+<ul>
+<li><b>彎道卡住：</b>先量輪中心距與導向銷中心距，兩者都應約 25.7 mm；再把導向銷尖提高 0.5–1 mm。</li>
+<li><b>直線左右晃：</b>輪距可能太窄，或導向銷座鬆動；重新用半 Bush 夾緊定位。</li>
+<li><b>轉向架不轉：</b>中央銷太緊或車身壓住轉向架；改用無摩擦銷並留一點垂直間隙。</li>
+<li><b>齒輪吵／卡：</b>檢查 8→24 與 8→16 的軸距，以及 12→20 傘齒輪的偏位；齒輪要咬合但不能頂死。</li>
+<li><b>車身傾倒：</b>降低速度、確認軌道平坦、主機置中；不要在橋或斜坡上首測。</li>
+<li><b>過不了 Y 型分岔：</b>這是 v1 的已知限制。導向銷與寬車身都可能干涉，先只跑封閉橢圓。</li>
+</ul>
+<p class="small">LEGO、MINDSTORMS、EV3、IKEA、LILLABO 與 Mecabricks 為其各自權利人的商標；本說明為個人原型設計，與上述品牌無隸屬關係。</p>
+</body></html>
